@@ -211,7 +211,14 @@ def main():
                          "as a dense featurized .npz that the ordinary "
                          "(C++/GPU) pipeline can consume")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    ap.add_argument("--bench-encode", default="",
+                    help="results/ timing only: a JSON list of sentence ids. "
+                         "With --resume on a finished run, time encoding those "
+                         "sentences into node vectors, write --bench-encode-out "
+                         "and exit without evaluating or saving anything")
+    ap.add_argument("--bench-encode-out", default="bench_encode.json")
     args = ap.parse_args()
+    t_start = time.perf_counter()
 
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
@@ -497,6 +504,12 @@ def main():
 
     if best_state is not None:
         model.load_state_dict(best_state)
+    if args.bench_encode:
+        # results/ end-to-end timing: run with --resume on a finished
+        # checkpoint (no training happens), time the encoder over only the
+        # given sentences, write the timing and stop. Nothing is saved.
+        bench_encode(args, model, store, dev, has_ctx, featurizer, t_start)
+        return
     test = evaluate(model, store, test_ids, dev, surface=surface, lm=lm)
     print(f"\ntest: F1 {test['f1']:.4f}  P {test['precision']:.4f}  "
           f"R {test['recall']:.4f}  PM {test['perfect_match']:.4f}  n={test['n']}"
@@ -514,6 +527,51 @@ def main():
     if (featurizer is not None or has_ctx) and args.materialize:
         write_materialized(args, store, featurizer, dev, export_dim,
                            model if has_ctx else None)
+
+
+@torch.no_grad()
+def bench_encode(args, model, store, dev, has_ctx, featurizer, t_start):
+    """Time the encoder (featurizer + contextual encoder) on a sentence subset.
+
+    Same per-sentence computation as write_materialized / materialize_contextual,
+    restricted to the ids in --bench-encode. 'load' is everything before this
+    call: building the model, opening the cache and reading the checkpoint.
+    """
+    from dataset import collate
+
+    sync = (lambda: torch.cuda.synchronize()) if dev.type == "cuda" else (lambda: None)
+    t_load = time.perf_counter() - t_start
+    ids = np.asarray(json.load(open(args.bench_encode)), dtype=np.int64)
+    if dev.type == "cuda":
+        torch.cuda.reset_peak_memory_stats()
+    model.eval()
+    sync()
+    t0 = time.perf_counter()
+    n_nodes = 0
+    for lo in range(0, len(ids), 256):
+        b = collate(store, ids[lo:lo + 256])
+        feats = torch.as_tensor(np.asarray(b["feats"]), dtype=torch.float32, device=dev)
+        nid = (torch.as_tensor(np.asarray(b["ids"]), dtype=torch.int64, device=dev)
+               if b.get("ids") is not None else None)
+        if has_ctx:
+            t = {k: torch.as_tensor(b[k], dtype=torch.bool if k == "char_ok" else torch.int64,
+                                    device=dev)
+                 for k in ("chars", "char_len", "node_sent", "span_start", "span_end", "char_ok")}
+            v = model.node_vectors(feats, nid, t)
+        else:
+            v = featurizer(feats, nid) if featurizer is not None else feats
+        _ = v.cpu().numpy()
+        n_nodes += int(v.shape[0])
+    sync()
+    t_enc = time.perf_counter() - t0
+    out = {"stage": "encode", "n_sentences": int(len(ids)), "n_nodes": n_nodes,
+           "load_s": t_load, "encode_s": t_enc, "device": str(dev),
+           "peak_cuda_MB": (torch.cuda.max_memory_allocated() / 2**20
+                            if dev.type == "cuda" else None),
+           "model": args.out}
+    json.dump(out, open(args.bench_encode_out, "w"), indent=1)
+    print(f"bench-encode: {len(ids):,} sentences, {n_nodes:,} nodes  "
+          f"load {t_load:.1f}s  encode {t_enc:.2f}s  -> {args.bench_encode_out}")
 
 
 def write_materialized(args, store, featurizer, dev, export_dim, ctx_model=None):

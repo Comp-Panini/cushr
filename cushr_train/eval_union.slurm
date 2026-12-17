@@ -43,8 +43,13 @@ CACHE_ATT="${CACHE_ATT:-./cache95_lattice_attn_char_s0}"
 MODEL_ATT="${MODEL_ATT:-model95_lattice_attn_char_s0.npz}"
 K="${K:-16}"
 
-RR_SEG="segrr_k16_featseq_loss_s0.pt segrr_k16_featseq_loss_s1.pt segrr_k16_featseq_loss_s2.pt"
-RR_ATT="segrr_lattice_attn_char_s0_s0.pt segrr_lattice_attn_char_s0_s1.pt segrr_lattice_attn_char_s0_s2.pt"
+# Overridable only so the base-model seed replicates (results/, item 7) can
+# reuse this exact recipe with their own rerankers, e.g.
+#   see ../cushr_gpu/paper/seeds.md for the exact per-seed submit lines
+# The defaults are the published seed-0 run.
+RR_SEG="${RR_SEG:-segrr_k16_featseq_loss_s0.pt segrr_k16_featseq_loss_s1.pt segrr_k16_featseq_loss_s2.pt}"
+RR_ATT="${RR_ATT:-segrr_lattice_attn_char_s0_s0.pt segrr_lattice_attn_char_s0_s1.pt segrr_lattice_attn_char_s0_s2.pt}"
+OUT_TAG="${OUT_TAG:-sighum_k${K}}"
 
 for f in "$CACHE_SEG/splits.json" "$CACHE_ATT/splits.json" "$MODEL_SEG" \
          "$MODEL_ATT" sighum_test_4200.tsv ../data/cushr_data_g95.npz \
@@ -59,8 +64,8 @@ $PY eval_union.py \
     --name-a seg \
     --cache-b "$CACHE_ATT" --model-b "$MODEL_ATT" --rerank-b $RR_ATT \
     --name-b attn \
-    --k "$K" --json-out "eval_union_sighum_k${K}.json" \
-    --dump "eval_union_sighum_k${K}_preds.json"
+    --k "$K" --json-out "eval_union_${OUT_TAG}.json" \
+    --dump "eval_union_${OUT_TAG}_preds.json"
 
 echo
 echo "compare the ensemble PM against: cuSHR-seg +rerank 93.43, TransLIST 93.97"
