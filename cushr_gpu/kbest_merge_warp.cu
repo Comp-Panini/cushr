@@ -6,6 +6,15 @@
 
 namespace cushr {
 
+// Unroll factor for the cap-64 kernel (K=48/64). Default 1 = not unrolled,
+// which is the shipped behaviour (unrolling K=64 costs 79 regs vs 30, see
+// commit 32426bb). Build with -DCUSHR_UNROLL64=32 (make cushr_batched_unroll64)
+// to measure the unrolled variant. cap-32 kernels are always fully unrolled.
+#ifndef CUSHR_UNROLL64
+#define CUSHR_UNROLL64 1
+#endif
+constexpr int kUnroll64 = CUSHR_UNROLL64;
+
 // comparator
 // return true if candidate A higher than candidate B
 __device__ __forceinline__ bool better(float sa, int na, int ra,
@@ -29,7 +38,7 @@ template<int max> __device__ void warp_bitonic_merge(float* s, int* pn, int* pr,
     const int slots_per_lane = total_combined_elements/32; 
     const unsigned mask = 0xffffffffu; // mask for participating lanes
 
-    #pragma unroll (max <= 32 ? 32 : 1)
+    #pragma unroll (max <= 32 ? 32 : kUnroll64)
     for (int i = total_combined_elements/2; i > 0; i /= 2) {
 
         // case: person im comparing with is in this lane, we are at the K=32,K=64 stage
@@ -37,7 +46,7 @@ template<int max> __device__ void warp_bitonic_merge(float* s, int* pn, int* pr,
             const int slot_dist = i/32;
 
             // for every element in this lane (0,32,64th global idx)
-            #pragma unroll (max <= 32 ? 32 : 1)
+            #pragma unroll (max <= 32 ? 32 : kUnroll64)
             for (int slot = 0; slot < slots_per_lane; slot++) {
                 const int my_idx = (slot*32) + lane; // global idx or my_idx
                 const int partner_idx = my_idx ^ i; // find partner idx using XOR
@@ -73,7 +82,7 @@ template<int max> __device__ void warp_bitonic_merge(float* s, int* pn, int* pr,
         else { 
 
             // iterate through each slot in your lane
-            #pragma unroll (max <= 32 ? 32 : 1)
+            #pragma unroll (max <= 32 ? 32 : kUnroll64)
             for (int slot = 0; slot < slots_per_lane; slot++) {
 
                 // same as above, assigning my global idx and partner global idx.

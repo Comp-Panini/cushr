@@ -15,7 +15,15 @@ NVCC      ?= nvcc
 ARCH      ?= sm_80
 # -O2 host opt, C++17 to match cushr_cpu, and the include dirs for the CPU lib.
 NVCCFLAGS  = -std=c++17 -O2 -arch=$(ARCH) \
-             -I. -I../cushr_cpu/include -I../cushr_cpu/vendor
+             -I. -I../cushr_cpu/include -I../cushr_cpu/vendor \
+             -DGIT_COMMIT=\"$(GIT_COMMIT)\"
+# Stamped into every benchmark CSV row (results/ provenance). "-dirty" marks a
+# build from uncommitted sources.
+GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)$(shell git diff --quiet HEAD -- . 2>/dev/null || echo -dirty)
+# Rewritten only when GIT_COMMIT changes, so the benchmark binaries (which
+# depend on it) are rebuilt exactly when their stamped commit would be stale.
+COMMIT_STAMP := .commit_stamp
+$(shell echo '$(GIT_COMMIT)' | cmp -s - $(COMMIT_STAMP) || echo '$(GIT_COMMIT)' > $(COMMIT_STAMP))
 LDLIBS     = -lz   # cnpy needs zlib
 
 # CPU library sources we link against (host-compiled by nvcc).
@@ -52,7 +60,7 @@ test: cushr_viterbi_tests cushr_kbest_tests cushr_score_tests
 # K-best decode driver: runs the warp-level k-best merge over every sentence
 # and checks score-equivalence against the Week-3 CPU TopKDecoder.
 KBEST_SRC = kbest_merge_warp.cu host_driver_kbest.cu
-cushr_kbest: $(KBEST_SRC) $(CPU_SRC)
+cushr_kbest: $(KBEST_SRC) $(CPU_SRC) bench_common.cuh $(COMMIT_STAMP)
 	$(NVCC) $(NVCCFLAGS) -o $@ $(KBEST_SRC) $(CPU_SRC) $(LDLIBS)
 
 # K-best unit tests (synthetic lattices, no CPU lib / npz needed).
@@ -67,8 +75,13 @@ test-kbest: cushr_kbest_tests
 # Batched decode driver: one global topo sweep over memory-bounded sentence
 # chunks (--batch N), with top-K path reconstruction and CPU score-equivalence.
 BATCHED_SRC = kbest_merge_warp.cu score_edges.cu host_driver_batched.cu
-cushr_batched: $(BATCHED_SRC) $(CPU_SRC)
+cushr_batched: $(BATCHED_SRC) $(CPU_SRC) bench_common.cuh $(COMMIT_STAMP)
 	$(NVCC) $(NVCCFLAGS) -o $@ $(BATCHED_SRC) $(CPU_SRC) $(LDLIBS)
+
+# Same binary with the cap-64 merge (K=48/64) unrolled 32x, for the unroll
+# before/after comparison (results/, item 8). Not the shipped kernel.
+cushr_batched_unroll64: $(BATCHED_SRC) $(CPU_SRC) bench_common.cuh $(COMMIT_STAMP)
+	$(NVCC) $(NVCCFLAGS) -DCUSHR_UNROLL64=32 -o $@ $(BATCHED_SRC) $(CPU_SRC) $(LDLIBS)
 
 # ---- Week-10 K4 (CP-5): learned scoring on the device -------------------
 # score_edges.cu is linked into cushr_batched above; --scorer biaffine --k4
@@ -94,4 +107,4 @@ bench: cushr_kbest
 	@echo "then: python make_benchmark_md.py"
 
 clean:
-	rm -f cushr_viterbi_k1 cushr_viterbi_tests cushr_kbest cushr_kbest_tests cushr_batched cushr_score_tests
+	rm -f cushr_viterbi_k1 cushr_viterbi_tests cushr_kbest cushr_kbest_tests cushr_batched cushr_batched_unroll64 cushr_score_tests

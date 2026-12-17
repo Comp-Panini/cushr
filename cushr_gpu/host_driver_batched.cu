@@ -16,6 +16,7 @@
 #include "gpu_lattice.cuh"
 #include "gpu_kbest.cuh"
 #include "score_edges.cuh"
+#include "bench_common.cuh"
 #include "cushr/lattice.hpp"
 #include "cushr/scorer.hpp"
 #include "cushr/decoder.hpp"
@@ -129,7 +130,18 @@ int main(int argc, char** argv) {
             "              order than the CPU scorer, so this is not bit-exact --\n"
             "              the path and count comparisons still are\n"
             "  --dump-paths : write the top-K reconstructions for EVERY sentence as\n"
-            "              an npz in make_rerank_data.py's layout, for eval_slm.py\n",
+            "              an npz in make_rerank_data.py's layout, for eval_slm.py\n"
+            "  paper-number options (results/), all off by default:\n"
+            "  --repeat R   : time the sweep R times per K, report the median\n"
+            "                 (check/recall/dump/rebuild run on the first repeat only)\n"
+            "  --rebuild    : reconstruct every sentence's top-K paths (as --dump-paths\n"
+            "                 does) without writing them, to time path rebuilding\n"
+            "  --tag S      : free-text label written to the CSV 'tag' column\n"
+            "  --synthetic chain|ladder|fan|skip|lattice|random : ignore <lattice.npz>\n"
+            "                 (pass '-') and decode generated graphs instead\n"
+            "  --syn-graphs G (default 10000)  --syn-nodes n (default 40)\n"
+            "  --syn-feat D  (default: the --model's feat_dim, else 192)\n"
+            "  --syn-seed s  (default 1)\n",
             argv[0]);
         return 1;
     }
@@ -148,11 +160,25 @@ int main(int argc, char** argv) {
     std::string dump_path;
     double k4_scratch_MB = 512.0;
     float tol = 1e-4f;
+    int n_repeat = 1;
+    bool rebuild_flag = false;
+    std::string tag;
+    std::string syn_type;
+    int syn_graphs = 10000, syn_nodes = 40, syn_feat = 0;
+    unsigned syn_seed = 1;
 
 
     for (int i = 2; i < argc; ++i) {
         std::string a = argv[i];
         if (a == "--scorer" && i + 1 < argc) scorer_name = argv[++i];
+        else if (a == "--repeat" && i + 1 < argc) n_repeat = std::max(1, std::atoi(argv[++i]));
+        else if (a == "--rebuild") rebuild_flag = true;
+        else if (a == "--tag" && i + 1 < argc) tag = argv[++i];
+        else if (a == "--synthetic" && i + 1 < argc) syn_type = argv[++i];
+        else if (a == "--syn-graphs" && i + 1 < argc) syn_graphs = std::atoi(argv[++i]);
+        else if (a == "--syn-nodes" && i + 1 < argc) syn_nodes = std::atoi(argv[++i]);
+        else if (a == "--syn-feat" && i + 1 < argc) syn_feat = std::atoi(argv[++i]);
+        else if (a == "--syn-seed" && i + 1 < argc) syn_seed = (unsigned)std::atoi(argv[++i]);
         else if (a == "--bias" && i + 1 < argc) bias = std::atof(argv[++i]);
         else if (a == "--batch" && i + 1 < argc) batch = std::atoi(argv[++i]);
         else if (a == "--check" && i + 1 < argc) check = std::atoi(argv[++i]);
@@ -176,9 +202,36 @@ int main(int argc, char** argv) {
     }
 
 
+    using clk = std::chrono::high_resolution_clock;
+    auto ms_since = [](clk::time_point t) {
+        return std::chrono::duration<double, std::milli>(clk::now() - t).count();
+    };
+    cushr_bench::MemTracker mem;
+    mem.start();
+    const cushr_bench::Provenance prov = cushr_bench::Provenance::query();
+    prov.print();
+    const bool rebuild_all = rebuild_flag || !dump_path.empty();
+
     // load + score edges (identical to the K2 driver)
-    std::printf("loading %s ...\n", npz_path.c_str());
-    Lattice lat = Lattice::load_npz(npz_path);
+    auto t_load0 = clk::now();
+    Lattice lat;
+    if (!syn_type.empty()) {
+        if (!cushr_bench::synthetic_type_ok(syn_type)) {
+            std::fprintf(stderr, "unknown --synthetic '%s'\n", syn_type.c_str());
+            return 1;
+        }
+        int fd = syn_feat;
+        if (fd <= 0) fd = model_path.empty() ? 192 : BiaffineWeights::load(model_path).feat_dim;
+        std::printf("generating synthetic '%s': %d graphs x ~%d nodes, feat_dim=%d, seed=%u ...\n",
+                    syn_type.c_str(), syn_graphs, syn_nodes, fd, syn_seed);
+        lat = cushr_bench::make_synthetic(syn_type, syn_graphs, syn_nodes, fd, syn_seed);
+        npz_path = "synthetic:" + syn_type;
+    } else {
+        std::printf("loading %s ...\n", npz_path.c_str());
+        lat = Lattice::load_npz(npz_path);
+    }
+    const double t_load_ms = ms_since(t_load0);
+    auto t_prep0 = clk::now();
     const int N = lat.num_nodes();
     const int E = lat.num_edges();
     const int S = lat.num_sentences();
@@ -237,6 +290,9 @@ int main(int argc, char** argv) {
         max_level = std::max(max_level, h_topo[v]);
     }
 
+
+    const double t_prep_ms = ms_since(t_prep0);   // host scoring (if any) + reverse CSR + levels
+    auto t_upload0 = clk::now();
 
     // upload the global graph once (shared, read-only across chunks)
     GpuLattice d{};
@@ -347,6 +403,11 @@ int main(int argc, char** argv) {
                     d_S ? (double)nodes_per_tile*w.hidden*8/1048576.0 : 0.0,
                     nodes_per_tile);
     }
+    CUDA_CHECK(cudaDeviceSynchronize());
+    const double t_upload_ms = ms_since(t_upload0);   // graph + features + weights to the device
+    mem.sample();
+    std::printf("  stages: load %.1f ms  prep %.1f ms  upload %.1f ms  resident %.1f MB\n",
+                t_load_ms, t_prep_ms, t_upload_ms, mem.peak_MB());
 
 
     const int bs = (batch <= 0) ? S : batch;
@@ -364,7 +425,11 @@ int main(int argc, char** argv) {
         std::fprintf(csv,
             "K,n_sentences,n_gold,recall_at_K,us_per_sent_loop,us_per_sent_kernel,"
             "sent_per_sec_kernel,gpu_table_MB,gpu_used_MB,score_mismatch,count_mismatch,"
-            "n_check,n_chunks,n_launches,us_per_sent_k4,us_per_sent_k3,k4_mode,scorer\n");
+            "n_check,n_chunks,n_launches,us_per_sent_k4,us_per_sent_k3,k4_mode,scorer,"
+            // results/ columns. Timings above are medians over n_repeat.
+            "n_repeat,us_per_sent_kernel_min,us_per_sent_kernel_max,n_k4_launches,"
+            "t_load_ms,t_prep_ms,t_upload_ms,t_rebuild_ms,peak_gpu_MB,n_nodes,n_edges,"
+            "batch,input,gpu,cuda_runtime,cuda_driver,git_commit,tag\n");
     }
 
 
@@ -407,7 +472,14 @@ int main(int argc, char** argv) {
         CUDA_CHECK(cudaEventCreate(&ev_k4a));
         CUDA_CHECK(cudaEventCreate(&ev_k4b));
 
-
+        // --repeat: the timed sweep runs n_repeat times; every per-sentence
+        // side effect (CPU check, recall, dump, rebuild) and every counter only
+        // happens on rep 0, so repeats change the timing columns and nothing
+        // else. The reported times are the medians over the repeats.
+        std::vector<double> rep_k3_ms, rep_k4_ms, rep_loop_us;
+        double total_rebuild_ms = 0.0;
+        for (int rep = 0; rep < n_repeat; ++rep) {
+        total_kernel_ms = 0.0; total_k4_ms = 0.0; total_loop_us = 0.0;
         for (int c = 0; c < n_chunks; ++c) {
             const int s0 = c * bs;
             const int s1 = std::min(s0 + bs, S);
@@ -441,6 +513,7 @@ int main(int argc, char** argv) {
                                  : 0.0;
             max_table_MB = std::max(max_table_MB, table_MB);
             max_used_MB  = std::max(max_used_MB, used_MB);
+            mem.sample();
 
 
             // Offset device pointers by the chunk base so the global-node-indexed
@@ -524,7 +597,7 @@ int main(int argc, char** argv) {
                     launch_score_edges(bf, k4,
                                        d_ici + slot0, d_iei + slot0, d_in_dst + slot0,
                                        /*slot0=*/0, n_slots, tb, tn, d_es, /*stream=*/0);
-                    ++total_k4_launches;
+                    if (rep == 0) ++total_k4_launches;
                     ts = te;
                 }
                 CUDA_CHECK(cudaGetLastError());
@@ -548,7 +621,7 @@ int main(int argc, char** argv) {
                 // cnt = num nodes in that slice
                 // 256 = threads per blok, 8 nodes per block
                 launch_kbest_merge(d, kb, d_flat + off, cnt, /*tpb=*/256, /*stream=*/0);
-                ++total_launches;
+                if (rep == 0) ++total_launches;
             }
             CUDA_CHECK(cudaGetLastError());
             CUDA_CHECK(cudaEventRecord(ev1, 0));
@@ -567,11 +640,14 @@ int main(int argc, char** argv) {
             //  copy back the chunk table + K5 reconstruct / verify 
             
             const int chk_lo = std::max(s0, 0);
-            const int chk_hi = std::min(s1, n_check);
-            // --dump-paths needs every sentence reconstructed, not just the
-            // verified prefix, so it widens this block's trigger and its inner
-            // loop; the CPU-oracle comparison still only runs below n_check.
-            if (chk_hi > chk_lo || !dump_path.empty()) {
+            const int chk_hi = (rep == 0) ? std::min(s1, n_check) : chk_lo;
+            // --dump-paths (and --rebuild) need every sentence reconstructed,
+            // not just the verified prefix, so they widen this block's trigger
+            // and its inner loop; the CPU-oracle comparison still only runs
+            // below n_check. Only on the first repeat.
+            auto t_rb0 = clk::now();
+            const bool do_block = (rep == 0) && (chk_hi > chk_lo || rebuild_all);
+            if (do_block) {
                 // pull back the whole chunk slice once (indexed by global v below).
                 std::vector<float> h_score((size_t)span*K);
                 std::vector<int>   h_pnode((size_t)span*K), h_prank((size_t)span*K), h_count(span);
@@ -592,8 +668,8 @@ int main(int argc, char** argv) {
                 std::memcpy(g_count.data()+nb0, h_count.data(), sizeof(int)*(size_t)span);
 
 
-                const int lo = dump_path.empty() ? chk_lo : s0;
-                const int hi = dump_path.empty() ? chk_hi : s1;
+                const int lo = rebuild_all ? s0 : chk_lo;
+                const int hi = rebuild_all ? s1 : chk_hi;
                 for (int s = lo; s < hi; ++s) {
                     const int sink = lat.sentence(s).node_end - 1;
                     const int gpu_cnt = h_count[sink - nb0];
@@ -631,7 +707,7 @@ int main(int argc, char** argv) {
                     if (!dump_path.empty()) dump_sent_ids.push_back(s);
 
                     for (int r = 0; r < gpu_cnt; ++r) {
-                        if (hit && dump_path.empty()) break;   // recall only needs the first hit
+                        if (hit && !rebuild_all) break;   // recall only needs the first hit
                         std::vector<int> pred = strip_boundaries(
                             reconstruct_gpu_path(g_pnode, g_prank, g_count, K, sink, r));
                         if (count_gold && !hit && pred == gold) hit = true;
@@ -645,11 +721,31 @@ int main(int argc, char** argv) {
                     if (count_gold && hit) ++gold_hits;
                 }
             }
+            // Path rebuilding = copy the table back + walk the back-pointers.
+            // Only meaningful as a stage time with --rebuild/--dump-paths (all
+            // sentences); otherwise it covers just the checked prefix.
+            if (do_block) total_rebuild_ms += ms_since(t_rb0);
 
 
             if (d_src)  cudaFree(d_src);
             if (d_flat) cudaFree(d_flat);
             cudaFree(base_score); cudaFree(base_pnode); cudaFree(base_prank); cudaFree(base_count);
+        }
+        rep_k3_ms.push_back(total_kernel_ms);
+        rep_k4_ms.push_back(total_k4_ms);
+        rep_loop_us.push_back(total_loop_us);
+        }  // repeat
+        std::vector<double> rep_gpu_ms;
+        for (int r = 0; r < n_repeat; ++r) rep_gpu_ms.push_back(rep_k3_ms[r] + rep_k4_ms[r]);
+        const double gpu_ms_min = *std::min_element(rep_gpu_ms.begin(), rep_gpu_ms.end());
+        const double gpu_ms_max = *std::max_element(rep_gpu_ms.begin(), rep_gpu_ms.end());
+        total_kernel_ms = cushr_bench::median(rep_k3_ms);
+        total_k4_ms     = cushr_bench::median(rep_k4_ms);
+        total_loop_us   = cushr_bench::median(rep_loop_us);
+        if (n_repeat > 1) {
+            std::printf("  K=%d repeats (K4+K3 ms):", K);
+            for (double v : rep_gpu_ms) std::printf(" %.3f", v);
+            std::printf("  -> median K4 %.3f + K3 %.3f\n", total_k4_ms, total_kernel_ms);
         }
 
 
@@ -685,6 +781,8 @@ int main(int argc, char** argv) {
                     (gold_total > 0 ? "" : "NA"));
         if (gold_total > 0)
             std::printf("             recall@%d = %.4f (%ld/%ld)\n", K, recall, gold_hits, gold_total);
+        std::printf("             peak_gpu=%.1f MB  rebuild=%.1f ms  repeats=%d\n",
+                    mem.peak_MB(), total_rebuild_ms, n_repeat);
 
 
         if (csv) {
@@ -692,17 +790,26 @@ int main(int argc, char** argv) {
             // swept); n_check is how many were verified against the CPU decoder.
             // They are different numbers -- do not report S as "checked".
             if (gold_total > 0)
-                std::fprintf(csv, "%d,%d,%ld,%.6f,%.3f,%.3f,%.1f,%.3f,%.3f,%d,%d,%d,%d,%d,%.3f,%.3f,%s,%s\n",
+                std::fprintf(csv, "%d,%d,%ld,%.6f,%.3f,%.3f,%.1f,%.3f,%.3f,%d,%d,%d,%d,%d,%.3f,%.3f,%s,%s",
                              K, S, gold_total, recall, us_loop, us_kernel,
                              sent_per_sec, max_table_MB, max_used_MB, score_mismatch, count_mismatch,
                              n_check, n_chunks, total_launches,
                              us_k4, us_k3, k4_name.c_str(), scorer_name.c_str());
             else
-                std::fprintf(csv, "%d,%d,%ld,NA,%.3f,%.3f,%.1f,%.3f,%.3f,%d,%d,%d,%d,%d,%.3f,%.3f,%s,%s\n",
+                std::fprintf(csv, "%d,%d,%ld,NA,%.3f,%.3f,%.1f,%.3f,%.3f,%d,%d,%d,%d,%d,%.3f,%.3f,%s,%s",
                              K, S, gold_total, us_loop, us_kernel,
                              sent_per_sec, max_table_MB, max_used_MB, score_mismatch, count_mismatch,
                              n_check, n_chunks, total_launches,
                              us_k4, us_k3, k4_name.c_str(), scorer_name.c_str());
+            std::fprintf(csv, ",%d,%.3f,%.3f,%d,%.1f,%.1f,%.1f,%.1f,%.1f,%d,%d,%d,%s,%s,%s,%s,%s,%s\n",
+                         n_repeat,
+                         gpu_ms_min * 1000.0 / std::max(1, S), gpu_ms_max * 1000.0 / std::max(1, S),
+                         total_k4_launches,
+                         t_load_ms, t_prep_ms, t_upload_ms, total_rebuild_ms, mem.peak_MB(),
+                         N, E, bs, npz_path.c_str(), prov.gpu.c_str(),
+                         cushr_bench::Provenance::ver(prov.runtime).c_str(),
+                         cushr_bench::Provenance::ver(prov.driver).c_str(),
+                         prov.commit.c_str(), tag.c_str());
             std::fflush(csv);
         }
 
