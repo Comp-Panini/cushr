@@ -1,0 +1,44 @@
+  ok  /work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz
+  ok  ../cushr_train/model95_seg.bin
+==== provenance ====
+date:     2026-12-17T23:18:36-06:00
+host:     v330-010.ls6.tacc.utexas.edu
+job:      3691166
+commit:   331f63ee2724f8517e43f5d6982b32d8d3038c08
+dirty:    15 changed files
+repeats:  3 (timings = median, min/max in CSV)
+data:     /work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz
+model:    ../cushr_train/model95_seg.bin
+Cuda compilation tools, release 11.4, V11.4.120
+Build cuda_11.4.r11.4/compiler.30300941_0
+name, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 570.195.03, 40960 MiB
+| NVIDIA-SMI 570.195.03             Driver Version: 570.195.03     CUDA Version: 12.8     |
+
+==== build ====
+make: 'cushr_kbest' is up to date.
+
+  provenance: gpu="NVIDIA A100-PCIE-40GB" cuda_runtime=11.4 cuda_driver=12.8 commit=331f63e
+loading /work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz ...
+  nodes=4488155 edges=78847461 sentences=119503 feat_dim=192
+  scorer=biaffine
+  2000 sentences, 66039 merge launches per K, loop timer=matched, repeats=1, check=1
+=== K= 1 ===  checked 2000 sentences: SCORE-EQUIVALENT to CPU  (score_mismatch=0, count_mismatch=0)  loop 834.5 us/sent  kernel 803.8 us/sent  recall@K= (599/1861)  table=68.5 MB used=72.0 MB  launches=66039 peak=1016.0 MB
+             recall@1 = 0.3219
+=== K=32 ===  checked 2000 sentences: SCORE-EQUIVALENT to CPU  (score_mismatch=0, count_mismatch=0)  loop 833.4 us/sent  kernel 801.7 us/sent  recall@K= (1451/1861)  table=1660.7 MB used=1662.0 MB  launches=66039 peak=2606.0 MB
+             recall@32 = 0.7797
+=== K=64 ===  checked 2000 sentences: SCORE-EQUIVALENT to CPU  (score_mismatch=0, count_mismatch=0)  loop 2987.2 us/sent  kernel 2954.3 us/sent  recall@K= (1591/1861)  table=3304.3 MB used=3306.0 MB  launches=66039 peak=4250.0 MB
+             recall@64 = 0.8549
+  provenance: gpu="NVIDIA A100-PCIE-40GB" cuda_runtime=11.4 cuda_driver=12.8 commit=331f63e
+loading /work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz ...
+  nodes=4488155 edges=78847461 sentences=119503 feat_dim=192
+  scorer=biaffine
+  119503 sentences, 3882923 merge launches per K, loop timer=matched, repeats=3, check=0
+=== K=61 ===  checked 119503 sentences: check skipped  (score_mismatch=0, count_mismatch=0)  loop 3002.3 us/sent  kernel 2968.5 us/sent  recall@K= (97138/115447)  table=3150.3 MB used=3156.0 MB  launches=3882923 peak=4116.0 MB
+             recall@61 = 0.8414
+=== K=62 ===  checked 119503 sentences: check skipped  (score_mismatch=0, count_mismatch=0)  loop 3002.0 us/sent  kernel 2968.3 us/sent  recall@K= (97252/115447)  table=3201.6 MB used=3204.0 MB  launches=3882923 peak=4164.0 MB
+             recall@62 = 0.8424
+=== K=63 ===  checked 119503 sentences: check skipped  (score_mismatch=0, count_mismatch=0)  loop 3002.0 us/sent  kernel 2968.5 us/sent  recall@K= (97400/115447)  table=3253.0 MB used=3258.0 MB  launches=3882923 peak=4218.0 MB
+             recall@63 = 0.8437
+=== K=64 ===  checked 119503 sentences: check skipped  (score_mismatch=0, count_mismatch=0)  loop 2996.8 us/sent  kernel 2963.4 us/sent  recall@K= (97486/115447)  table=3304.3 MB used=3306.0 MB  launches=3882923 peak=4266.0 MB
+             recall@64 = 0.8444

@@ -1,0 +1,139 @@
+  ok  ../cushr_train/model95_seg.bin
+==== provenance ====
+date:     2026-12-17T13:16:49-06:00
+host:     v330-007.ls6.tacc.utexas.edu
+job:      3689410
+commit:   331f63ee2724f8517e43f5d6982b32d8d3038c08
+dirty:    9 changed files
+repeats:  3 (timings = median, min/max in CSV)
+data:     /work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz
+model:    ../cushr_train/model95_seg.bin
+Cuda compilation tools, release 11.4, V11.4.120
+Build cuda_11.4.r11.4/compiler.30300941_0
+name, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 570.195.03, 40960 MiB
+| NVIDIA-SMI 570.195.03             Driver Version: 570.195.03     CUDA Version: 12.8     |
+
+==== build ====
+make: 'cushr_batched' is up to date.
+
+==== synthetic chain: 20000 graphs x ~40 nodes ====
+  provenance: gpu="NVIDIA A100-PCIE-40GB" cuda_runtime=11.4 cuda_driver=12.8 commit=331f63e
+generating synthetic 'chain': 20000 graphs x ~40 nodes, feat_dim=192, seed=1 ...
+  nodes=840000 edges=820000 sentences=20000 feat_dim=192
+  scorer=biaffine  k4=twopass
+  K4: feat_dim=192 hidden=128 bias=-0.751384  feats=615 MB  scratch=512 MB (524288 nodes/tile)
+  stages: load 1720.6 ms  prep 12.6 ms  upload 44.3 ms  resident 1154.0 MB
+  batch=20000  chunks=1  (whole-corpus sweep = batch<=0)
+  K=1 repeats (K4+K3 ms): 37.168 37.096 34.758  -> median K4 35.522 + K3 1.575
+=== K= 1 ===  1 chunks, 41 K3 + 2 K4 launches, K4 35.52 ms + K3 1.57 ms  1.85 us/sent (kernel)  539135 sent/sec  table=12.8 MB used=16.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1170.0 MB  rebuild=18.7 ms  repeats=3
+  K=16 repeats (K4+K3 ms): 37.321 37.343 37.307  -> median K4 35.550 + K3 1.769
+=== K=16 ===  1 chunks, 41 K3 + 2 K4 launches, K4 35.55 ms + K3 1.77 ms  1.87 us/sent (kernel)  535910 sent/sec  table=157.0 MB used=160.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1314.0 MB  rebuild=80.5 ms  repeats=3
+  K=32 repeats (K4+K3 ms): 37.353 37.319 37.313  -> median K4 35.525 + K3 1.794
+=== K=32 ===  1 chunks, 41 K3 + 2 K4 launches, K4 35.52 ms + K3 1.79 ms  1.87 us/sent (kernel)  535925 sent/sec  table=310.8 MB used=316.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1470.0 MB  rebuild=141.8 ms  repeats=3
+  K=64 repeats (K4+K3 ms): 39.542 39.502 39.501  -> median K4 35.524 + K3 3.978
+=== K=64 ===  1 chunks, 41 K3 + 2 K4 launches, K4 35.52 ms + K3 3.98 ms  1.98 us/sent (kernel)  506306 sent/sec  table=618.4 MB used=622.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1776.0 MB  rebuild=256.7 ms  repeats=3
+==== synthetic ladder: 20000 graphs x ~40 nodes ====
+  provenance: gpu="NVIDIA A100-PCIE-40GB" cuda_runtime=11.4 cuda_driver=12.8 commit=331f63e
+generating synthetic 'ladder': 20000 graphs x ~40 nodes, feat_dim=192, seed=1 ...
+  nodes=840000 edges=3040000 sentences=20000 feat_dim=192
+  scorer=biaffine  k4=twopass
+  K4: feat_dim=192 hidden=128 bias=-0.751384  feats=615 MB  scratch=512 MB (524288 nodes/tile)
+  stages: load 1816.8 ms  prep 15.1 ms  upload 45.9 ms  resident 1186.0 MB
+  batch=20000  chunks=1  (whole-corpus sweep = batch<=0)
+  K=1 repeats (K4+K3 ms): 40.279 40.224 40.215  -> median K4 36.506 + K3 3.718
+=== K= 1 ===  1 chunks, 11 K3 + 2 K4 launches, K4 36.51 ms + K3 3.72 ms  2.01 us/sent (kernel)  497219 sent/sec  table=12.8 MB used=16.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1202.0 MB  rebuild=14.8 ms  repeats=3
+  K=16 repeats (K4+K3 ms): 40.320 40.283 40.288  -> median K4 36.498 + K3 3.790
+=== K=16 ===  1 chunks, 11 K3 + 2 K4 launches, K4 36.50 ms + K3 3.79 ms  2.01 us/sent (kernel)  496423 sent/sec  table=157.0 MB used=160.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1346.0 MB  rebuild=137.4 ms  repeats=3
+  K=32 repeats (K4+K3 ms): 40.312 40.287 40.284  -> median K4 36.480 + K3 3.807
+=== K=32 ===  1 chunks, 11 K3 + 2 K4 launches, K4 36.48 ms + K3 3.81 ms  2.01 us/sent (kernel)  496435 sent/sec  table=310.8 MB used=316.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1502.0 MB  rebuild=247.9 ms  repeats=3
+  K=64 repeats (K4+K3 ms): 53.480 46.735 46.729  -> median K4 32.098 + K3 14.643
+=== K=64 ===  1 chunks, 11 K3 + 2 K4 launches, K4 32.10 ms + K3 14.64 ms  2.34 us/sent (kernel)  427885 sent/sec  table=618.4 MB used=622.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1808.0 MB  rebuild=480.4 ms  repeats=3
+==== synthetic fan: 20000 graphs x ~40 nodes ====
+  provenance: gpu="NVIDIA A100-PCIE-40GB" cuda_runtime=11.4 cuda_driver=12.8 commit=331f63e
+generating synthetic 'fan': 20000 graphs x ~40 nodes, feat_dim=192, seed=1 ...
+  nodes=840000 edges=1600000 sentences=20000 feat_dim=192
+  scorer=biaffine  k4=twopass
+  K4: feat_dim=192 hidden=128 bias=-0.751384  feats=615 MB  scratch=512 MB (524288 nodes/tile)
+  stages: load 1744.0 ms  prep 11.3 ms  upload 44.8 ms  resident 1170.0 MB
+  batch=20000  chunks=1  (whole-corpus sweep = batch<=0)
+  K=1 repeats (K4+K3 ms): 38.012 37.949 37.950  -> median K4 35.799 + K3 2.154
+=== K= 1 ===  1 chunks, 2 K3 + 2 K4 launches, K4 35.80 ms + K3 2.15 ms  1.90 us/sent (kernel)  526960 sent/sec  table=12.8 MB used=16.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1186.0 MB  rebuild=14.5 ms  repeats=3
+  K=16 repeats (K4+K3 ms): 37.997 37.991 37.010  -> median K4 35.798 + K3 2.192
+=== K=16 ===  1 chunks, 2 K3 + 2 K4 launches, K4 35.80 ms + K3 2.19 ms  1.90 us/sent (kernel)  526449 sent/sec  table=157.0 MB used=160.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1330.0 MB  rebuild=127.6 ms  repeats=3
+  K=32 repeats (K4+K3 ms): 38.009 37.987 37.988  -> median K4 35.774 + K3 2.215
+=== K=32 ===  1 chunks, 2 K3 + 2 K4 launches, K4 35.77 ms + K3 2.21 ms  1.90 us/sent (kernel)  526463 sent/sec  table=310.8 MB used=316.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1486.0 MB  rebuild=204.2 ms  repeats=3
+  K=64 repeats (K4+K3 ms): 42.132 42.094 42.088  -> median K4 35.778 + K3 6.319
+=== K=64 ===  1 chunks, 2 K3 + 2 K4 launches, K4 35.78 ms + K3 6.32 ms  2.10 us/sent (kernel)  475097 sent/sec  table=618.4 MB used=622.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1792.0 MB  rebuild=356.1 ms  repeats=3
+==== synthetic skip: 20000 graphs x ~40 nodes ====
+  provenance: gpu="NVIDIA A100-PCIE-40GB" cuda_runtime=11.4 cuda_driver=12.8 commit=331f63e
+generating synthetic 'skip': 20000 graphs x ~40 nodes, feat_dim=192, seed=1 ...
+  nodes=840000 edges=2380000 sentences=20000 feat_dim=192
+  scorer=biaffine  k4=twopass
+  K4: feat_dim=192 hidden=128 bias=-0.751384  feats=615 MB  scratch=512 MB (524288 nodes/tile)
+  stages: load 1777.8 ms  prep 12.0 ms  upload 45.5 ms  resident 1178.0 MB
+  batch=20000  chunks=1  (whole-corpus sweep = batch<=0)
+  K=1 repeats (K4+K3 ms): 39.677 39.589 37.187  -> median K4 36.156 + K3 3.432
+=== K= 1 ===  1 chunks, 41 K3 + 2 K4 launches, K4 36.16 ms + K3 3.43 ms  1.98 us/sent (kernel)  505193 sent/sec  table=12.8 MB used=16.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1194.0 MB  rebuild=16.9 ms  repeats=3
+  K=16 repeats (K4+K3 ms): 39.725 39.715 39.708  -> median K4 36.168 + K3 3.547
+=== K=16 ===  1 chunks, 41 K3 + 2 K4 launches, K4 36.17 ms + K3 3.55 ms  1.99 us/sent (kernel)  503590 sent/sec  table=157.0 MB used=160.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1338.0 MB  rebuild=158.9 ms  repeats=3
+  K=32 repeats (K4+K3 ms): 39.759 40.033 39.747  -> median K4 36.154 + K3 3.604
+=== K=32 ===  1 chunks, 41 K3 + 2 K4 launches, K4 36.15 ms + K3 3.60 ms  1.99 us/sent (kernel)  503033 sent/sec  table=310.8 MB used=316.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1494.0 MB  rebuild=303.1 ms  repeats=3
+  K=64 repeats (K4+K3 ms): 50.567 50.486 50.458  -> median K4 36.147 + K3 14.336
+=== K=64 ===  1 chunks, 41 K3 + 2 K4 launches, K4 36.15 ms + K3 14.34 ms  2.52 us/sent (kernel)  396171 sent/sec  table=618.4 MB used=622.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1800.0 MB  rebuild=600.7 ms  repeats=3
+==== synthetic lattice: 20000 graphs x ~40 nodes ====
+  provenance: gpu="NVIDIA A100-PCIE-40GB" cuda_runtime=11.4 cuda_driver=12.8 commit=331f63e
+generating synthetic 'lattice': 20000 graphs x ~40 nodes, feat_dim=192, seed=1 ...
+  nodes=760383 edges=1651328 sentences=20000 feat_dim=192
+  scorer=biaffine  k4=twopass
+  K4: feat_dim=192 hidden=128 bias=-0.751384  feats=557 MB  scratch=512 MB (524288 nodes/tile)
+  stages: load 1703.2 ms  prep 12.7 ms  upload 41.5 ms  resident 1112.0 MB
+  batch=20000  chunks=1  (whole-corpus sweep = batch<=0)
+  K=1 repeats (K4+K3 ms): 35.057 34.931 34.939  -> median K4 32.555 + K3 2.385
+=== K= 1 ===  1 chunks, 16 K3 + 2 K4 launches, K4 32.56 ms + K3 2.38 ms  1.75 us/sent (kernel)  572411 sent/sec  table=11.6 MB used=16.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1128.0 MB  rebuild=17.6 ms  repeats=3
+  K=16 repeats (K4+K3 ms): 35.040 35.044 35.118  -> median K4 32.543 + K3 2.502
+=== K=16 ===  1 chunks, 16 K3 + 2 K4 launches, K4 32.54 ms + K3 2.50 ms  1.75 us/sent (kernel)  570705 sent/sec  table=142.1 MB used=148.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1260.0 MB  rebuild=133.2 ms  repeats=3
+  K=32 repeats (K4+K3 ms): 35.074 35.069 35.079  -> median K4 32.523 + K3 2.551
+=== K=32 ===  1 chunks, 16 K3 + 2 K4 launches, K4 32.52 ms + K3 2.55 ms  1.75 us/sent (kernel)  570222 sent/sec  table=281.4 MB used=286.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1398.0 MB  rebuild=236.9 ms  repeats=3
+  K=64 repeats (K4+K3 ms): 40.023 40.013 39.979  -> median K4 32.524 + K3 7.489
+=== K=64 ===  1 chunks, 16 K3 + 2 K4 launches, K4 32.52 ms + K3 7.49 ms  2.00 us/sent (kernel)  499840 sent/sec  table=559.8 MB used=562.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1674.0 MB  rebuild=470.0 ms  repeats=3
+==== synthetic random: 20000 graphs x ~40 nodes ====
+  provenance: gpu="NVIDIA A100-PCIE-40GB" cuda_runtime=11.4 cuda_driver=12.8 commit=331f63e
+generating synthetic 'random': 20000 graphs x ~40 nodes, feat_dim=192, seed=1 ...
+  nodes=840000 edges=1968982 sentences=20000 feat_dim=192
+  scorer=biaffine  k4=twopass
+  K4: feat_dim=192 hidden=128 bias=-0.751384  feats=615 MB  scratch=512 MB (524288 nodes/tile)
+  stages: load 1937.7 ms  prep 15.6 ms  upload 45.1 ms  resident 1170.0 MB
+  batch=20000  chunks=1  (whole-corpus sweep = batch<=0)
+  K=1 repeats (K4+K3 ms): 39.386 39.260 39.254  -> median K4 35.996 + K3 3.265
+=== K= 1 ===  1 chunks, 41 K3 + 2 K4 launches, K4 36.00 ms + K3 3.26 ms  1.96 us/sent (kernel)  509422 sent/sec  table=12.8 MB used=16.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1186.0 MB  rebuild=15.7 ms  repeats=3
+  K=16 repeats (K4+K3 ms): 39.431 39.451 39.502  -> median K4 36.007 + K3 3.439
+=== K=16 ===  1 chunks, 41 K3 + 2 K4 launches, K4 36.01 ms + K3 3.44 ms  1.97 us/sent (kernel)  507029 sent/sec  table=157.0 MB used=160.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1330.0 MB  rebuild=154.2 ms  repeats=3
+  K=32 repeats (K4+K3 ms): 39.509 39.505 39.481  -> median K4 35.985 + K3 3.504
+=== K=32 ===  1 chunks, 41 K3 + 2 K4 launches, K4 35.99 ms + K3 3.50 ms  1.97 us/sent (kernel)  506463 sent/sec  table=310.8 MB used=316.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1486.0 MB  rebuild=289.8 ms  repeats=3
+  K=64 repeats (K4+K3 ms): 48.518 46.323 46.281  -> median K4 34.626 + K3 11.707
+=== K=64 ===  1 chunks, 41 K3 + 2 K4 launches, K4 34.63 ms + K3 11.71 ms  2.32 us/sent (kernel)  431658 sent/sec  table=618.4 MB used=622.0 MB  check(20000): SCORE-EQUIVALENT (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1792.0 MB  rebuild=571.0 ms  repeats=3

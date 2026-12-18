@@ -1,0 +1,15 @@
+==== provenance ====
+date:     2026-12-17T23:14:01-06:00
+host:     v330-010.ls6.tacc.utexas.edu
+job:      3691155
+commit:   331f63ee2724f8517e43f5d6982b32d8d3038c08
+dirty:    15 changed files
+repeats:  3 (timings = median, min/max in CSV)
+data:     /work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz
+model:    ../cushr_train/model95_seg.bin
+Cuda compilation tools, release 11.4, V11.4.120
+Build cuda_11.4.r11.4/compiler.30300941_0
+name, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 570.195.03, 40960 MiB
+| NVIDIA-SMI 570.195.03             Driver Version: 570.195.03     CUDA Version: 12.8     |
+

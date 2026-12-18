@@ -1,0 +1,4 @@
+K,n_sentences,n_gold,recall_at_K,us_per_sent_loop,us_per_sent_kernel,sent_per_sec_kernel,gpu_table_MB,gpu_used_MB,score_mismatch,count_mismatch,n_launches,loop_timer,n_repeat,us_per_sent_loop_min,us_per_sent_loop_max,peak_gpu_MB,n_check_cpu,input,scorer,gpu,cuda_runtime,cuda_driver,git_commit,tag
+1,2000,1861,0.321870,834.525,803.778,1244.1,68.484,72.000,0,0,66039,matched,1,834.525,834.525,1016.0,2000,/work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz,biaffine,NVIDIA A100-PCIE-40GB,11.4,12.8,331f63e,smoke
+32,2000,1861,0.779688,833.390,801.706,1247.3,1660.732,1662.000,0,0,66039,matched,1,833.390,833.390,2606.0,2000,/work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz,biaffine,NVIDIA A100-PCIE-40GB,11.4,12.8,331f63e,smoke
+64,2000,1861,0.854917,2987.150,2954.253,338.5,3304.344,3306.000,0,0,66039,matched,1,2987.150,2987.150,4250.0,2000,/work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz,biaffine,NVIDIA A100-PCIE-40GB,11.4,12.8,331f63e,smoke

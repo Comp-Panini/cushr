@@ -1,0 +1,218 @@
+  ok  /work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz
+  ok  ../cushr_train/model95_seg.bin
+==== provenance ====
+date:     2026-12-17T12:04:22-06:00
+host:     v330-024.ls6.tacc.utexas.edu
+job:      3689407
+commit:   331f63ee2724f8517e43f5d6982b32d8d3038c08
+dirty:    4 changed files
+repeats:  3 (timings = median, min/max in CSV)
+data:     /work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz
+model:    ../cushr_train/model95_seg.bin
+Cuda compilation tools, release 11.4, V11.4.120
+Build cuda_11.4.r11.4/compiler.30300941_0
+name, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 570.195.03, 40960 MiB
+| NVIDIA-SMI 570.195.03             Driver Version: 570.195.03     CUDA Version: 12.8     |
+
+==== build ====
+make: 'cushr_batched' is up to date.
+
+  provenance: gpu="NVIDIA A100-PCIE-40GB" cuda_runtime=11.4 cuda_driver=12.8 commit=331f63e
+loading /work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz ...
+  nodes=4488155 edges=78847461 sentences=119503 feat_dim=192
+  scorer=biaffine  k4=host
+  stages: load 19423.4 ms  prep 109209.0 ms  upload 70.1 ms  resident 942.0 MB
+  batch=119503  chunks=1  (whole-corpus sweep = batch<=0)
+  K=1 repeats (K4+K3 ms): 194.276 119.175 119.860  -> median K4 0.000 + K3 119.860
+=== K= 1 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 119.86 ms  1.00 us/sent (kernel)  997020 sent/sec  table=68.5 MB used=72.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1014.0 MB  rebuild=0.0 ms  repeats=3
+  K=2 repeats (K4+K3 ms): 119.928 119.958 120.240  -> median K4 0.000 + K3 119.958
+=== K= 2 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 119.96 ms  1.00 us/sent (kernel)  996211 sent/sec  table=119.8 MB used=126.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1068.0 MB  rebuild=0.0 ms  repeats=3
+  K=3 repeats (K4+K3 ms): 120.015 120.086 120.208  -> median K4 0.000 + K3 120.086
+=== K= 3 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.09 ms  1.00 us/sent (kernel)  995149 sent/sec  table=171.2 MB used=174.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1116.0 MB  rebuild=0.0 ms  repeats=3
+  K=4 repeats (K4+K3 ms): 119.997 120.094 119.944  -> median K4 0.000 + K3 119.997
+=== K= 4 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.00 ms  1.00 us/sent (kernel)  995880 sent/sec  table=222.6 MB used=228.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1170.0 MB  rebuild=0.0 ms  repeats=3
+  K=5 repeats (K4+K3 ms): 120.306 120.185 120.275  -> median K4 0.000 + K3 120.275
+=== K= 5 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.27 ms  1.01 us/sent (kernel)  993582 sent/sec  table=273.9 MB used=276.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1218.0 MB  rebuild=0.0 ms  repeats=3
+  K=6 repeats (K4+K3 ms): 120.326 120.245 120.556  -> median K4 0.000 + K3 120.326
+=== K= 6 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.33 ms  1.01 us/sent (kernel)  993159 sent/sec  table=325.3 MB used=330.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1272.0 MB  rebuild=0.0 ms  repeats=3
+  K=7 repeats (K4+K3 ms): 120.390 120.543 120.672  -> median K4 0.000 + K3 120.543
+=== K= 7 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.54 ms  1.01 us/sent (kernel)  991370 sent/sec  table=376.7 MB used=378.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1320.0 MB  rebuild=0.0 ms  repeats=3
+  K=8 repeats (K4+K3 ms): 120.121 120.331 120.346  -> median K4 0.000 + K3 120.331
+=== K= 8 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.33 ms  1.01 us/sent (kernel)  993117 sent/sec  table=428.0 MB used=432.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1374.0 MB  rebuild=0.0 ms  repeats=3
+  K=9 repeats (K4+K3 ms): 120.718 120.694 120.756  -> median K4 0.000 + K3 120.718
+=== K= 9 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.72 ms  1.01 us/sent (kernel)  989932 sent/sec  table=479.4 MB used=486.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1428.0 MB  rebuild=0.0 ms  repeats=3
+  K=10 repeats (K4+K3 ms): 120.414 120.917 120.924  -> median K4 0.000 + K3 120.917
+=== K=10 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.92 ms  1.01 us/sent (kernel)  988306 sent/sec  table=530.7 MB used=534.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1476.0 MB  rebuild=0.0 ms  repeats=3
+  K=11 repeats (K4+K3 ms): 120.681 121.141 120.698  -> median K4 0.000 + K3 120.698
+=== K=11 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.70 ms  1.01 us/sent (kernel)  990100 sent/sec  table=582.1 MB used=588.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1530.0 MB  rebuild=0.0 ms  repeats=3
+  K=12 repeats (K4+K3 ms): 121.035 120.955 121.101  -> median K4 0.000 + K3 121.035
+=== K=12 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.03 ms  1.01 us/sent (kernel)  987345 sent/sec  table=633.5 MB used=636.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1578.0 MB  rebuild=0.0 ms  repeats=3
+  K=13 repeats (K4+K3 ms): 120.907 121.285 120.949  -> median K4 0.000 + K3 120.949
+=== K=13 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.95 ms  1.01 us/sent (kernel)  988047 sent/sec  table=684.8 MB used=690.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1632.0 MB  rebuild=0.0 ms  repeats=3
+  K=14 repeats (K4+K3 ms): 121.360 121.017 121.487  -> median K4 0.000 + K3 121.360
+=== K=14 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.36 ms  1.02 us/sent (kernel)  984695 sent/sec  table=736.2 MB used=738.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1680.0 MB  rebuild=0.0 ms  repeats=3
+  K=15 repeats (K4+K3 ms): 120.977 121.508 121.481  -> median K4 0.000 + K3 121.481
+=== K=15 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.48 ms  1.02 us/sent (kernel)  983716 sent/sec  table=787.6 MB used=792.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1734.0 MB  rebuild=0.0 ms  repeats=3
+  K=16 repeats (K4+K3 ms): 121.781 121.175 121.374  -> median K4 0.000 + K3 121.374
+=== K=16 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.37 ms  1.02 us/sent (kernel)  984587 sent/sec  table=838.9 MB used=840.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1782.0 MB  rebuild=0.0 ms  repeats=3
+  K=17 repeats (K4+K3 ms): 121.779 121.184 121.530  -> median K4 0.000 + K3 121.530
+=== K=17 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.53 ms  1.02 us/sent (kernel)  983318 sent/sec  table=890.3 MB used=894.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1836.0 MB  rebuild=0.0 ms  repeats=3
+  K=18 repeats (K4+K3 ms): 121.171 121.552 121.027  -> median K4 0.000 + K3 121.171
+=== K=18 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.17 ms  1.01 us/sent (kernel)  986235 sent/sec  table=941.7 MB used=948.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1890.0 MB  rebuild=0.0 ms  repeats=3
+  K=19 repeats (K4+K3 ms): 121.894 121.127 121.238  -> median K4 0.000 + K3 121.238
+=== K=19 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.24 ms  1.01 us/sent (kernel)  985693 sent/sec  table=993.0 MB used=996.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1938.0 MB  rebuild=0.0 ms  repeats=3
+  K=20 repeats (K4+K3 ms): 121.137 121.219 121.009  -> median K4 0.000 + K3 121.137
+=== K=20 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.14 ms  1.01 us/sent (kernel)  986510 sent/sec  table=1044.4 MB used=1050.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=1992.0 MB  rebuild=0.0 ms  repeats=3
+  K=21 repeats (K4+K3 ms): 121.167 121.122 121.363  -> median K4 0.000 + K3 121.167
+=== K=21 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.17 ms  1.01 us/sent (kernel)  986268 sent/sec  table=1095.7 MB used=1098.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2040.0 MB  rebuild=0.0 ms  repeats=3
+  K=22 repeats (K4+K3 ms): 121.101 121.151 121.065  -> median K4 0.000 + K3 121.101
+=== K=22 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.10 ms  1.01 us/sent (kernel)  986802 sent/sec  table=1147.1 MB used=1152.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2094.0 MB  rebuild=0.0 ms  repeats=3
+  K=23 repeats (K4+K3 ms): 120.994 121.143 120.975  -> median K4 0.000 + K3 120.994
+=== K=23 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.99 ms  1.01 us/sent (kernel)  987679 sent/sec  table=1198.5 MB used=1200.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2142.0 MB  rebuild=0.0 ms  repeats=3
+  K=24 repeats (K4+K3 ms): 121.012 120.698 121.375  -> median K4 0.000 + K3 121.012
+=== K=24 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.01 ms  1.01 us/sent (kernel)  987528 sent/sec  table=1249.8 MB used=1254.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2196.0 MB  rebuild=0.0 ms  repeats=3
+  K=25 repeats (K4+K3 ms): 121.614 121.196 121.314  -> median K4 0.000 + K3 121.314
+=== K=25 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.31 ms  1.02 us/sent (kernel)  985069 sent/sec  table=1301.2 MB used=1308.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2250.0 MB  rebuild=0.0 ms  repeats=3
+  K=26 repeats (K4+K3 ms): 121.027 121.123 121.093  -> median K4 0.000 + K3 121.093
+=== K=26 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.09 ms  1.01 us/sent (kernel)  986869 sent/sec  table=1352.6 MB used=1356.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2298.0 MB  rebuild=0.0 ms  repeats=3
+  K=27 repeats (K4+K3 ms): 121.178 121.370 121.173  -> median K4 0.000 + K3 121.178
+=== K=27 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.18 ms  1.01 us/sent (kernel)  986176 sent/sec  table=1403.9 MB used=1410.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2352.0 MB  rebuild=0.0 ms  repeats=3
+  K=28 repeats (K4+K3 ms): 120.895 121.192 121.300  -> median K4 0.000 + K3 121.192
+=== K=28 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.19 ms  1.01 us/sent (kernel)  986060 sent/sec  table=1455.3 MB used=1458.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2400.0 MB  rebuild=0.0 ms  repeats=3
+  K=29 repeats (K4+K3 ms): 121.196 121.400 121.400  -> median K4 0.000 + K3 121.400
+=== K=29 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.40 ms  1.02 us/sent (kernel)  984371 sent/sec  table=1506.6 MB used=1512.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2454.0 MB  rebuild=0.0 ms  repeats=3
+  K=30 repeats (K4+K3 ms): 121.175 121.120 121.522  -> median K4 0.000 + K3 121.175
+=== K=30 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.18 ms  1.01 us/sent (kernel)  986201 sent/sec  table=1558.0 MB used=1560.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2502.0 MB  rebuild=0.0 ms  repeats=3
+  K=31 repeats (K4+K3 ms): 121.597 121.136 121.682  -> median K4 0.000 + K3 121.597
+=== K=31 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 121.60 ms  1.02 us/sent (kernel)  982780 sent/sec  table=1609.4 MB used=1614.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2556.0 MB  rebuild=0.0 ms  repeats=3
+  K=32 repeats (K4+K3 ms): 120.603 120.477 120.674  -> median K4 0.000 + K3 120.603
+=== K=32 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 120.60 ms  1.01 us/sent (kernel)  990882 sent/sec  table=1660.7 MB used=1662.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2604.0 MB  rebuild=0.0 ms  repeats=3
+  K=33 repeats (K4+K3 ms): 518.916 519.714 518.565  -> median K4 0.000 + K3 518.916
+=== K=33 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 518.92 ms  4.34 us/sent (kernel)  230294 sent/sec  table=1712.1 MB used=1716.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2658.0 MB  rebuild=0.0 ms  repeats=3
+  K=34 repeats (K4+K3 ms): 516.289 516.170 516.256  -> median K4 0.000 + K3 516.256
+=== K=34 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 516.26 ms  4.32 us/sent (kernel)  231480 sent/sec  table=1763.5 MB used=1770.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2712.0 MB  rebuild=0.0 ms  repeats=3
+  K=35 repeats (K4+K3 ms): 519.057 519.115 519.643  -> median K4 0.000 + K3 519.115
+=== K=35 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 519.11 ms  4.34 us/sent (kernel)  230205 sent/sec  table=1814.8 MB used=1818.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2760.0 MB  rebuild=0.0 ms  repeats=3
+  K=36 repeats (K4+K3 ms): 513.425 513.019 513.054  -> median K4 0.000 + K3 513.054
+=== K=36 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 513.05 ms  4.29 us/sent (kernel)  232925 sent/sec  table=1866.2 MB used=1872.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2814.0 MB  rebuild=0.0 ms  repeats=3
+  K=37 repeats (K4+K3 ms): 520.354 519.133 519.235  -> median K4 0.000 + K3 519.235
+=== K=37 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 519.23 ms  4.34 us/sent (kernel)  230152 sent/sec  table=1917.5 MB used=1920.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2862.0 MB  rebuild=0.0 ms  repeats=3
+  K=38 repeats (K4+K3 ms): 516.036 516.055 518.632  -> median K4 0.000 + K3 516.055
+=== K=38 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 516.06 ms  4.32 us/sent (kernel)  231570 sent/sec  table=1968.9 MB used=1974.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2916.0 MB  rebuild=0.0 ms  repeats=3
+  K=39 repeats (K4+K3 ms): 517.459 516.789 516.741  -> median K4 0.000 + K3 516.789
+=== K=39 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 516.79 ms  4.32 us/sent (kernel)  231241 sent/sec  table=2020.3 MB used=2022.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=2964.0 MB  rebuild=0.0 ms  repeats=3
+  K=40 repeats (K4+K3 ms): 507.379 506.518 505.733  -> median K4 0.000 + K3 506.518
+=== K=40 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 506.52 ms  4.24 us/sent (kernel)  235931 sent/sec  table=2071.6 MB used=2076.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3018.0 MB  rebuild=0.0 ms  repeats=3
+  K=41 repeats (K4+K3 ms): 528.191 528.627 528.323  -> median K4 0.000 + K3 528.323
+=== K=41 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 528.32 ms  4.42 us/sent (kernel)  226193 sent/sec  table=2123.0 MB used=2124.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3066.0 MB  rebuild=0.0 ms  repeats=3
+  K=42 repeats (K4+K3 ms): 527.245 526.280 527.075  -> median K4 0.000 + K3 527.075
+=== K=42 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 527.08 ms  4.41 us/sent (kernel)  226729 sent/sec  table=2174.4 MB used=2178.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3120.0 MB  rebuild=0.0 ms  repeats=3
+  K=43 repeats (K4+K3 ms): 529.995 529.664 529.434  -> median K4 0.000 + K3 529.664
+=== K=43 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 529.66 ms  4.43 us/sent (kernel)  225620 sent/sec  table=2225.7 MB used=2232.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3174.0 MB  rebuild=0.0 ms  repeats=3
+  K=44 repeats (K4+K3 ms): 523.839 523.838 523.697  -> median K4 0.000 + K3 523.838
+=== K=44 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 523.84 ms  4.38 us/sent (kernel)  228129 sent/sec  table=2277.1 MB used=2280.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3222.0 MB  rebuild=0.0 ms  repeats=3
+  K=45 repeats (K4+K3 ms): 528.818 528.325 529.344  -> median K4 0.000 + K3 528.818
+=== K=45 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 528.82 ms  4.43 us/sent (kernel)  225981 sent/sec  table=2328.4 MB used=2334.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3276.0 MB  rebuild=0.0 ms  repeats=3
+  K=46 repeats (K4+K3 ms): 525.814 526.927 526.098  -> median K4 0.000 + K3 526.098
+=== K=46 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 526.10 ms  4.40 us/sent (kernel)  227150 sent/sec  table=2379.8 MB used=2382.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3324.0 MB  rebuild=0.0 ms  repeats=3
+  K=47 repeats (K4+K3 ms): 527.027 526.580 526.178  -> median K4 0.000 + K3 526.580
+=== K=47 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 526.58 ms  4.41 us/sent (kernel)  226942 sent/sec  table=2431.2 MB used=2436.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3378.0 MB  rebuild=0.0 ms  repeats=3
+  K=48 repeats (K4+K3 ms): 516.818 516.533 516.810  -> median K4 0.000 + K3 516.810
+=== K=48 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 516.81 ms  4.32 us/sent (kernel)  231232 sent/sec  table=2482.5 MB used=2484.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3426.0 MB  rebuild=0.0 ms  repeats=3
+  K=49 repeats (K4+K3 ms): 539.717 538.270 538.186  -> median K4 0.000 + K3 538.270
+=== K=49 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 538.27 ms  4.50 us/sent (kernel)  222013 sent/sec  table=2533.9 MB used=2538.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3480.0 MB  rebuild=0.0 ms  repeats=3
+  K=50 repeats (K4+K3 ms): 538.119 538.103 537.487  -> median K4 0.000 + K3 538.103
+=== K=50 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 538.10 ms  4.50 us/sent (kernel)  222082 sent/sec  table=2585.3 MB used=2592.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3534.0 MB  rebuild=0.0 ms  repeats=3
+  K=51 repeats (K4+K3 ms): 538.163 539.153 539.348  -> median K4 0.000 + K3 539.153
+=== K=51 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 539.15 ms  4.51 us/sent (kernel)  221649 sent/sec  table=2636.6 MB used=2640.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3582.0 MB  rebuild=0.0 ms  repeats=3
+  K=52 repeats (K4+K3 ms): 534.513 534.436 534.655  -> median K4 0.000 + K3 534.513
+=== K=52 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 534.51 ms  4.47 us/sent (kernel)  223574 sent/sec  table=2688.0 MB used=2694.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3636.0 MB  rebuild=0.0 ms  repeats=3
+  K=53 repeats (K4+K3 ms): 538.826 538.511 538.704  -> median K4 0.000 + K3 538.704
+=== K=53 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 538.70 ms  4.51 us/sent (kernel)  221834 sent/sec  table=2739.4 MB used=2742.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3684.0 MB  rebuild=0.0 ms  repeats=3
+  K=54 repeats (K4+K3 ms): 536.003 535.596 538.807  -> median K4 0.000 + K3 536.003
+=== K=54 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 536.00 ms  4.49 us/sent (kernel)  222952 sent/sec  table=2790.7 MB used=2796.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3738.0 MB  rebuild=0.0 ms  repeats=3
+  K=55 repeats (K4+K3 ms): 536.137 536.457 536.435  -> median K4 0.000 + K3 536.435
+=== K=55 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 536.43 ms  4.49 us/sent (kernel)  222773 sent/sec  table=2842.1 MB used=2844.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3786.0 MB  rebuild=0.0 ms  repeats=3
+  K=56 repeats (K4+K3 ms): 528.636 528.535 528.712  -> median K4 0.000 + K3 528.636
+=== K=56 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 528.64 ms  4.42 us/sent (kernel)  226059 sent/sec  table=2893.4 MB used=2898.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3840.0 MB  rebuild=0.0 ms  repeats=3
+  K=57 repeats (K4+K3 ms): 542.329 542.795 542.935  -> median K4 0.000 + K3 542.795
+=== K=57 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 542.79 ms  4.54 us/sent (kernel)  220162 sent/sec  table=2944.8 MB used=2946.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3888.0 MB  rebuild=0.0 ms  repeats=3
+  K=58 repeats (K4+K3 ms): 541.336 541.778 541.923  -> median K4 0.000 + K3 541.778
+=== K=58 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 541.78 ms  4.53 us/sent (kernel)  220576 sent/sec  table=2996.2 MB used=3000.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3942.0 MB  rebuild=0.0 ms  repeats=3
+  K=59 repeats (K4+K3 ms): 542.262 546.264 543.038  -> median K4 0.000 + K3 543.038
+=== K=59 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 543.04 ms  4.54 us/sent (kernel)  220064 sent/sec  table=3047.5 MB used=3054.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=3996.0 MB  rebuild=0.0 ms  repeats=3
+  K=60 repeats (K4+K3 ms): 538.507 538.663 539.628  -> median K4 0.000 + K3 538.663
+=== K=60 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 538.66 ms  4.51 us/sent (kernel)  221851 sent/sec  table=3098.9 MB used=3102.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=4044.0 MB  rebuild=0.0 ms  repeats=3
+  K=61 repeats (K4+K3 ms): 542.714 541.304 542.279  -> median K4 0.000 + K3 542.279
+=== K=61 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 542.28 ms  4.54 us/sent (kernel)  220372 sent/sec  table=3150.3 MB used=3156.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=4098.0 MB  rebuild=0.0 ms  repeats=3
+  K=62 repeats (K4+K3 ms): 539.292 540.280 539.459  -> median K4 0.000 + K3 539.459
+=== K=62 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 539.46 ms  4.51 us/sent (kernel)  221524 sent/sec  table=3201.6 MB used=3204.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=4146.0 MB  rebuild=0.0 ms  repeats=3
+  K=63 repeats (K4+K3 ms): 539.588 541.441 540.422  -> median K4 0.000 + K3 540.422
+=== K=63 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 540.42 ms  4.52 us/sent (kernel)  221129 sent/sec  table=3253.0 MB used=3258.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=4200.0 MB  rebuild=0.0 ms  repeats=3
+  K=64 repeats (K4+K3 ms): 532.574 532.363 532.484  -> median K4 0.000 + K3 532.484
+=== K=64 ===  1 chunks, 363 K3 + 0 K4 launches, K4 0.00 ms + K3 532.48 ms  4.46 us/sent (kernel)  224425 sent/sec  table=3304.3 MB used=3306.0 MB  check(0): skipped (score_mm=0 count_mm=0)  recall@K=NA
+             peak_gpu=4248.0 MB  rebuild=0.0 ms  repeats=3
