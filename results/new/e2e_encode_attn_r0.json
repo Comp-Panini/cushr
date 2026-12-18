@@ -1,0 +1,10 @@
+{
+ "stage": "encode",
+ "n_sentences": 4200,
+ "n_nodes": 153211,
+ "load_s": 18.67182364501059,
+ "encode_s": 5.758481033146381,
+ "device": "cuda",
+ "peak_cuda_MB": 266.4794921875,
+ "model": "model95_lattice_attn_char_s0.npz"
+}

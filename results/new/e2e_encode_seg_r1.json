@@ -1,0 +1,10 @@
+{
+ "stage": "encode",
+ "n_sentences": 4200,
+ "n_nodes": 153211,
+ "load_s": 14.79689513053745,
+ "encode_s": 1.310376038774848,
+ "device": "cuda",
+ "peak_cuda_MB": 199.337890625,
+ "model": "model95_seg_ex4200.npz"
+}

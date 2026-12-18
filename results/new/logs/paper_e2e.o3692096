@@ -1,0 +1,394 @@
+==== provenance ====
+date:     2026-12-18T11:45:58-06:00
+host:     v330-005.ls6.tacc.utexas.edu
+job:      3692096
+commit:   68d87c158ba274d473a17f8b23186ba434b14420
+dirty:    3 changed files
+repeats:  3 (timings = median, min/max in CSV)
+data:     /work/11503/njhavar/ls6/cushr/data/g95_seg_ex4200.npz
+model:    ../cushr_train/model95_seg.bin
+Cuda compilation tools, release 11.4, V11.4.120
+Build cuda_11.4.r11.4/compiler.30300941_0
+name, driver_version, memory.total [MiB]
+NVIDIA A100-PCIE-40GB, 570.195.03, 40960 MiB
+| NVIDIA-SMI 570.195.03             Driver Version: 570.195.03     CUDA Version: 12.8     |
+
+torch 2.5.1+cu121 cuda 12.1 NVIDIA A100-PCIE-40GB
+  ok  cache95_ngrams80
+  ok  cache95_seg_ex4200
+  ok  cache95_lattice_attn_char_s0
+  ok  model95_seg_ex4200.npz.ckpt
+  ok  model95_lattice_attn_char_s0.npz.ckpt
+wrote 4,200 ids to /work/11503/njhavar/ls6/cushr/results/new/sighum_ids.json
+splits override splits95_ex4200.json: train=104,159  dev=1,636  test=5,681
+surface identity: form ids from ../data/cushr_data_g95.npz:node_form_id
+lm identity: lemma + morph tag ids from ../data/cushr_data_g95.npz
+objective: cost=surface gold_target=surface margin=1.0 morph_cost=0.0 table=SurfaceTable  select_by=surface_pm
+device=cuda  train=104159  dev=1636  test=5681  feat_dim=80  featurizer=ngrams80
+learned featurizer 'hybrid_tag': forms=56,390 lemmas=17,269 preverbs=1,281 node_dim=96 word_dropout=0.1
+  embedding params: 2,106,260
+contextual encoder 'char_bilstm': hidden=128 layers=2 out_dim=96  params=618,624
+parameters: 2789109
+resumed from model95_seg_ex4200.npz.ckpt: continuing at epoch 9 (best dev F1 so far 0.9358)
+bench-encode: 4,200 sentences, 153,211 nodes  load 53.0s  encode 70.75s  -> /work/11503/njhavar/ls6/cushr/results/new/e2e_encode_seg_r0.json
+splits override splits95_ex4200.json: train=104,159  dev=1,636  test=5,681
+surface identity: form ids from ../data/cushr_data_g95.npz:node_form_id
+lm identity: lemma + morph tag ids from ../data/cushr_data_g95.npz
+objective: cost=surface gold_target=surface margin=1.0 morph_cost=0.0 table=SurfaceTable  select_by=surface_pm
+device=cuda  train=104159  dev=1636  test=5681  feat_dim=80  featurizer=ngrams80
+learned featurizer 'hybrid_tag': forms=56,390 lemmas=17,269 preverbs=1,281 node_dim=96 word_dropout=0.1
+  embedding params: 2,106,260
+contextual encoder 'lattice_attn_char': hidden=128 layers=2 out_dim=96  params=925,056
+parameters: 3095541
+resumed from model95_lattice_attn_char_s0.npz.ckpt: continuing at epoch 9 (best dev F1 so far 0.9425)
+bench-encode: 4,200 sentences, 153,211 nodes  load 18.7s  encode 5.76s  -> /work/11503/njhavar/ls6/cushr/results/new/e2e_encode_attn_r0.json
+
+bench_e2e base  (n=4,200)
+  perfect match     : 92.76
+  word P/R/F MACRO  : 98.47 / 98.42 / 98.42   <- TransLIST's protocol
+  word P/R/F micro  : 98.76 / 98.70 / 98.73
+    gold-resolved    PM  92.85   n=4,196
+    no-gold-path     PM   0.00   n=4
+
+PM 92.76 vs published 92.76: REPRODUCED
+{
+ "mode": "base",
+ "k": 1,
+ "n_sentences": 4200,
+ "device": "cuda",
+ "batch_size": 128,
+ "total_s_decode_pipeline": 95.13165076915175,
+ "total_s_with_encode": 218.89351989049464,
+ "sent_per_s_decode_pipeline": 44.14934426179357,
+ "sent_per_s_with_encode": 19.187411313505873,
+ "peak_cuda_MB": 193.00244140625,
+ "peak_cuda_MB_encode": 199.337890625,
+ "peak_rss_MB": 1063.0390625,
+ "pm": 92.76190476190476,
+ "f1_macro": 98.42321410512717,
+ "pm_reproduced": true,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "git_commit": "68d87c1",
+ "host": "v330-005.ls6.tacc.utexas.edu",
+ "tag": ""
+}
+stages (s): {'load': 1.598, 'upload': 85.094, 'score': 0.723, 'merge': 7.167, 'rebuild': 0.258, 'rerank': 0.0, 'combine': 0.005, 'encode': 70.75, 'encode_load': 53.012}
+wrote /work/11503/njhavar/ls6/cushr/results/new/e2e_base_r0.json
+
+bench_e2e rerank  (n=4,200)
+  perfect match     : 93.43
+  word P/R/F MACRO  : 98.76 / 98.74 / 98.73   <- TransLIST's protocol
+  word P/R/F micro  : 98.87 / 98.83 / 98.85
+    gold-resolved    PM  93.52   n=4,196
+    no-gold-path     PM   0.00   n=4
+
+PM 93.43 vs published 93.43: REPRODUCED
+{
+ "mode": "rerank",
+ "k": 16,
+ "n_sentences": 4200,
+ "device": "cuda",
+ "batch_size": 128,
+ "total_s_decode_pipeline": 27.93828096985817,
+ "total_s_with_encode": 151.70015009120107,
+ "sent_per_s_decode_pipeline": 150.33136807992096,
+ "sent_per_s_with_encode": 27.686195415594444,
+ "peak_cuda_MB": 193.2177734375,
+ "peak_cuda_MB_encode": 199.337890625,
+ "peak_rss_MB": 1137.60546875,
+ "pm": 93.42857142857143,
+ "f1_macro": 98.72817781800772,
+ "pm_reproduced": true,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "git_commit": "68d87c1",
+ "host": "v330-005.ls6.tacc.utexas.edu",
+ "tag": ""
+}
+stages (s): {'load': 0.991, 'upload': 1.105, 'score': 0.118, 'merge': 7.799, 'rebuild': 2.204, 'rerank': 15.183, 'combine': 0.007, 'encode': 70.75, 'encode_load': 53.012}
+wrote /work/11503/njhavar/ls6/cushr/results/new/e2e_rerank_r0.json
+
+bench_e2e ensemble  (n=4,200)
+  perfect match     : 94.43
+  word P/R/F MACRO  : 98.96 / 98.96 / 98.94   <- TransLIST's protocol
+  word P/R/F micro  : 99.03 / 99.01 / 99.02
+    gold-resolved    PM  94.52   n=4,196
+    no-gold-path     PM   0.00   n=4
+
+PM 94.43 vs published 94.43: REPRODUCED
+{
+ "mode": "ensemble",
+ "k": 16,
+ "n_sentences": 4200,
+ "device": "cuda",
+ "batch_size": 128,
+ "total_s_decode_pipeline": 127.323954526335,
+ "total_s_with_encode": 275.51612832583487,
+ "sent_per_s_decode_pipeline": 32.98672284900871,
+ "sent_per_s_with_encode": 15.244116653065534,
+ "peak_cuda_MB": 193.2177734375,
+ "peak_cuda_MB_encode": 266.4794921875,
+ "peak_rss_MB": 1150.3515625,
+ "pm": 94.42857142857143,
+ "f1_macro": 98.94011391351617,
+ "pm_reproduced": true,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "git_commit": "68d87c1",
+ "host": "v330-005.ls6.tacc.utexas.edu",
+ "tag": ""
+}
+stages (s): {'load': 2.806, 'upload': 76.974, 'score': 0.143, 'merge': 13.358, 'rebuild': 4.614, 'rerank': 28.612, 'combine': 0.023, 'encode': 76.509, 'encode_load': 71.683}
+wrote /work/11503/njhavar/ls6/cushr/results/new/e2e_ensemble_r0.json
+splits override splits95_ex4200.json: train=104,159  dev=1,636  test=5,681
+surface identity: form ids from ../data/cushr_data_g95.npz:node_form_id
+lm identity: lemma + morph tag ids from ../data/cushr_data_g95.npz
+objective: cost=surface gold_target=surface margin=1.0 morph_cost=0.0 table=SurfaceTable  select_by=surface_pm
+device=cuda  train=104159  dev=1636  test=5681  feat_dim=80  featurizer=ngrams80
+learned featurizer 'hybrid_tag': forms=56,390 lemmas=17,269 preverbs=1,281 node_dim=96 word_dropout=0.1
+  embedding params: 2,106,260
+contextual encoder 'char_bilstm': hidden=128 layers=2 out_dim=96  params=618,624
+parameters: 2789109
+resumed from model95_seg_ex4200.npz.ckpt: continuing at epoch 9 (best dev F1 so far 0.9358)
+bench-encode: 4,200 sentences, 153,211 nodes  load 14.8s  encode 1.31s  -> /work/11503/njhavar/ls6/cushr/results/new/e2e_encode_seg_r1.json
+splits override splits95_ex4200.json: train=104,159  dev=1,636  test=5,681
+surface identity: form ids from ../data/cushr_data_g95.npz:node_form_id
+lm identity: lemma + morph tag ids from ../data/cushr_data_g95.npz
+objective: cost=surface gold_target=surface margin=1.0 morph_cost=0.0 table=SurfaceTable  select_by=surface_pm
+device=cuda  train=104159  dev=1636  test=5681  feat_dim=80  featurizer=ngrams80
+learned featurizer 'hybrid_tag': forms=56,390 lemmas=17,269 preverbs=1,281 node_dim=96 word_dropout=0.1
+  embedding params: 2,106,260
+contextual encoder 'lattice_attn_char': hidden=128 layers=2 out_dim=96  params=925,056
+parameters: 3095541
+resumed from model95_lattice_attn_char_s0.npz.ckpt: continuing at epoch 9 (best dev F1 so far 0.9425)
+bench-encode: 4,200 sentences, 153,211 nodes  load 15.8s  encode 1.72s  -> /work/11503/njhavar/ls6/cushr/results/new/e2e_encode_attn_r1.json
+
+bench_e2e base  (n=4,200)
+  perfect match     : 92.76
+  word P/R/F MACRO  : 98.47 / 98.42 / 98.42   <- TransLIST's protocol
+  word P/R/F micro  : 98.76 / 98.70 / 98.73
+    gold-resolved    PM  92.85   n=4,196
+    no-gold-path     PM   0.00   n=4
+
+PM 92.76 vs published 92.76: REPRODUCED
+{
+ "mode": "base",
+ "k": 1,
+ "n_sentences": 4200,
+ "device": "cuda",
+ "batch_size": 128,
+ "total_s_decode_pipeline": 8.235252242535353,
+ "total_s_with_encode": 24.34252341184765,
+ "sent_per_s_decode_pipeline": 510.0025932790328,
+ "sent_per_s_with_encode": 172.53757669000885,
+ "peak_cuda_MB": 193.00244140625,
+ "peak_cuda_MB_encode": 199.337890625,
+ "peak_rss_MB": 1093.6875,
+ "pm": 92.76190476190476,
+ "f1_macro": 98.42321410512717,
+ "pm_reproduced": true,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "git_commit": "68d87c1",
+ "host": "v330-005.ls6.tacc.utexas.edu",
+ "tag": ""
+}
+stages (s): {'load': 0.46, 'upload': 1.088, 'score': 0.118, 'merge': 6.089, 'rebuild': 0.198, 'rerank': 0.0, 'combine': 0.005, 'encode': 1.31, 'encode_load': 14.797}
+wrote /work/11503/njhavar/ls6/cushr/results/new/e2e_base_r1.json
+
+bench_e2e rerank  (n=4,200)
+  perfect match     : 93.43
+  word P/R/F MACRO  : 98.76 / 98.74 / 98.73   <- TransLIST's protocol
+  word P/R/F micro  : 98.87 / 98.83 / 98.85
+    gold-resolved    PM  93.52   n=4,196
+    no-gold-path     PM   0.00   n=4
+
+PM 93.43 vs published 93.43: REPRODUCED
+{
+ "mode": "rerank",
+ "k": 16,
+ "n_sentences": 4200,
+ "device": "cuda",
+ "batch_size": 128,
+ "total_s_decode_pipeline": 25.48945381678641,
+ "total_s_with_encode": 41.59672498609871,
+ "sent_per_s_decode_pipeline": 164.77402890579145,
+ "sent_per_s_with_encode": 100.96948741526181,
+ "peak_cuda_MB": 193.2177734375,
+ "peak_cuda_MB_encode": 199.337890625,
+ "peak_rss_MB": 1120.12890625,
+ "pm": 93.42857142857143,
+ "f1_macro": 98.72817781800772,
+ "pm_reproduced": true,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "git_commit": "68d87c1",
+ "host": "v330-005.ls6.tacc.utexas.edu",
+ "tag": ""
+}
+stages (s): {'load': 0.539, 'upload': 1.104, 'score': 0.118, 'merge': 6.613, 'rebuild': 2.262, 'rerank': 14.33, 'combine': 0.007, 'encode': 1.31, 'encode_load': 14.797}
+wrote /work/11503/njhavar/ls6/cushr/results/new/e2e_rerank_r1.json
+
+bench_e2e ensemble  (n=4,200)
+  perfect match     : 94.43
+  word P/R/F MACRO  : 98.96 / 98.96 / 98.94   <- TransLIST's protocol
+  word P/R/F micro  : 99.03 / 99.01 / 99.02
+    gold-resolved    PM  94.52   n=4,196
+    no-gold-path     PM   0.00   n=4
+
+PM 94.43 vs published 94.43: REPRODUCED
+{
+ "mode": "ensemble",
+ "k": 16,
+ "n_sentences": 4200,
+ "device": "cuda",
+ "batch_size": 128,
+ "total_s_decode_pipeline": 49.944758320227265,
+ "total_s_with_encode": 83.54480943083763,
+ "sent_per_s_decode_pipeline": 84.09290867063882,
+ "sent_per_s_with_encode": 50.27242301003702,
+ "peak_cuda_MB": 193.2177734375,
+ "peak_cuda_MB_encode": 266.4794921875,
+ "peak_rss_MB": 1133.59375,
+ "pm": 94.42857142857143,
+ "f1_macro": 98.94011391351617,
+ "pm_reproduced": true,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "git_commit": "68d87c1",
+ "host": "v330-005.ls6.tacc.utexas.edu",
+ "tag": ""
+}
+stages (s): {'load': 0.874, 'upload': 2.202, 'score': 0.139, 'merge': 13.2, 'rebuild': 4.427, 'rerank': 28.291, 'combine': 0.023, 'encode': 3.028, 'encode_load': 30.572}
+wrote /work/11503/njhavar/ls6/cushr/results/new/e2e_ensemble_r1.json
+splits override splits95_ex4200.json: train=104,159  dev=1,636  test=5,681
+surface identity: form ids from ../data/cushr_data_g95.npz:node_form_id
+lm identity: lemma + morph tag ids from ../data/cushr_data_g95.npz
+objective: cost=surface gold_target=surface margin=1.0 morph_cost=0.0 table=SurfaceTable  select_by=surface_pm
+device=cuda  train=104159  dev=1636  test=5681  feat_dim=80  featurizer=ngrams80
+learned featurizer 'hybrid_tag': forms=56,390 lemmas=17,269 preverbs=1,281 node_dim=96 word_dropout=0.1
+  embedding params: 2,106,260
+contextual encoder 'char_bilstm': hidden=128 layers=2 out_dim=96  params=618,624
+parameters: 2789109
+resumed from model95_seg_ex4200.npz.ckpt: continuing at epoch 9 (best dev F1 so far 0.9358)
+bench-encode: 4,200 sentences, 153,211 nodes  load 17.5s  encode 1.32s  -> /work/11503/njhavar/ls6/cushr/results/new/e2e_encode_seg_r2.json
+splits override splits95_ex4200.json: train=104,159  dev=1,636  test=5,681
+surface identity: form ids from ../data/cushr_data_g95.npz:node_form_id
+lm identity: lemma + morph tag ids from ../data/cushr_data_g95.npz
+objective: cost=surface gold_target=surface margin=1.0 morph_cost=0.0 table=SurfaceTable  select_by=surface_pm
+device=cuda  train=104159  dev=1636  test=5681  feat_dim=80  featurizer=ngrams80
+learned featurizer 'hybrid_tag': forms=56,390 lemmas=17,269 preverbs=1,281 node_dim=96 word_dropout=0.1
+  embedding params: 2,106,260
+contextual encoder 'lattice_attn_char': hidden=128 layers=2 out_dim=96  params=925,056
+parameters: 3095541
+resumed from model95_lattice_attn_char_s0.npz.ckpt: continuing at epoch 9 (best dev F1 so far 0.9425)
+bench-encode: 4,200 sentences, 153,211 nodes  load 18.2s  encode 1.89s  -> /work/11503/njhavar/ls6/cushr/results/new/e2e_encode_attn_r2.json
+
+bench_e2e base  (n=4,200)
+  perfect match     : 92.76
+  word P/R/F MACRO  : 98.47 / 98.42 / 98.42   <- TransLIST's protocol
+  word P/R/F micro  : 98.76 / 98.70 / 98.73
+    gold-resolved    PM  92.85   n=4,196
+    no-gold-path     PM   0.00   n=4
+
+PM 92.76 vs published 92.76: REPRODUCED
+{
+ "mode": "base",
+ "k": 1,
+ "n_sentences": 4200,
+ "device": "cuda",
+ "batch_size": 128,
+ "total_s_decode_pipeline": 8.033002794720232,
+ "total_s_with_encode": 26.809701501391828,
+ "sent_per_s_decode_pipeline": 522.8430896053578,
+ "sent_per_s_with_encode": 156.65970767268544,
+ "peak_cuda_MB": 193.00244140625,
+ "peak_cuda_MB_encode": 199.337890625,
+ "peak_rss_MB": 1065.80078125,
+ "pm": 92.76190476190476,
+ "f1_macro": 98.42321410512717,
+ "pm_reproduced": true,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "git_commit": "68d87c1",
+ "host": "v330-005.ls6.tacc.utexas.edu",
+ "tag": ""
+}
+stages (s): {'load': 0.443, 'upload': 1.084, 'score': 0.122, 'merge': 5.89, 'rebuild': 0.2, 'rerank': 0.0, 'combine': 0.005, 'encode': 1.317, 'encode_load': 17.46}
+wrote /work/11503/njhavar/ls6/cushr/results/new/e2e_base_r2.json
+
+bench_e2e rerank  (n=4,200)
+  perfect match     : 93.43
+  word P/R/F MACRO  : 98.76 / 98.74 / 98.73   <- TransLIST's protocol
+  word P/R/F micro  : 98.87 / 98.83 / 98.85
+    gold-resolved    PM  93.52   n=4,196
+    no-gold-path     PM   0.00   n=4
+
+PM 93.43 vs published 93.43: REPRODUCED
+{
+ "mode": "rerank",
+ "k": 16,
+ "n_sentences": 4200,
+ "device": "cuda",
+ "batch_size": 128,
+ "total_s_decode_pipeline": 25.06340748909861,
+ "total_s_with_encode": 43.840106195770204,
+ "sent_per_s_decode_pipeline": 167.5749796521802,
+ "sent_per_s_with_encode": 95.80268764050635,
+ "peak_cuda_MB": 193.2177734375,
+ "peak_cuda_MB_encode": 199.337890625,
+ "peak_rss_MB": 1122.62890625,
+ "pm": 93.42857142857143,
+ "f1_macro": 98.72817781800772,
+ "pm_reproduced": true,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "git_commit": "68d87c1",
+ "host": "v330-005.ls6.tacc.utexas.edu",
+ "tag": ""
+}
+stages (s): {'load': 0.513, 'upload': 1.092, 'score': 0.116, 'merge': 6.547, 'rebuild': 2.208, 'rerank': 14.063, 'combine': 0.007, 'encode': 1.317, 'encode_load': 17.46}
+wrote /work/11503/njhavar/ls6/cushr/results/new/e2e_rerank_r2.json
+
+bench_e2e ensemble  (n=4,200)
+  perfect match     : 94.43
+  word P/R/F MACRO  : 98.96 / 98.96 / 98.94   <- TransLIST's protocol
+  word P/R/F micro  : 99.03 / 99.01 / 99.02
+    gold-resolved    PM  94.52   n=4,196
+    no-gold-path     PM   0.00   n=4
+
+PM 94.43 vs published 94.43: REPRODUCED
+{
+ "mode": "ensemble",
+ "k": 16,
+ "n_sentences": 4200,
+ "device": "cuda",
+ "batch_size": 128,
+ "total_s_decode_pipeline": 49.69673322606832,
+ "total_s_with_encode": 88.58928463608027,
+ "sent_per_s_decode_pipeline": 84.5125972545193,
+ "sent_per_s_with_encode": 47.409796989030454,
+ "peak_cuda_MB": 193.2177734375,
+ "peak_cuda_MB_encode": 266.4794921875,
+ "peak_rss_MB": 1130.6875,
+ "pm": 94.42857142857143,
+ "f1_macro": 98.94011391351617,
+ "pm_reproduced": true,
+ "gpu": "NVIDIA A100-PCIE-40GB",
+ "torch": "2.5.1+cu121",
+ "cuda": "12.1",
+ "git_commit": "68d87c1",
+ "host": "v330-005.ls6.tacc.utexas.edu",
+ "tag": ""
+}
+stages (s): {'load': 0.877, 'upload': 2.179, 'score': 0.14, 'merge': 12.948, 'rebuild': 4.493, 'rerank': 28.245, 'combine': 0.021, 'encode': 3.211, 'encode_load': 35.681}
+wrote /work/11503/njhavar/ls6/cushr/results/new/e2e_ensemble_r2.json

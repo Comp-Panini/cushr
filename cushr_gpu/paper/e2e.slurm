@@ -27,6 +27,7 @@
 #SBATCH -t 06:00:00
 
 source paper/common.sh
+module reset >/dev/null 2>&1; module load cuda   # TACC defaults incl. python3/3.9.7 (venv needs libpython3.9)
 DEVICE="${DEVICE:-cuda}"
 PY="${PY:-${SCRATCH:-$PWD}/attn_venv/bin/python}"
 [ -x "$PY" ] || { echo "no venv python at $PY (see cushr_train/train_attn.slurm)"; exit 1; }
